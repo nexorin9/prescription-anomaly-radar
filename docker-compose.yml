@@ -1,0 +1,54 @@
+# 科室代开药品异常检测器 - Docker Compose 配置
+version: '3.8'
+
+services:
+  # FastAPI 后端服务
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: prescription-api
+    ports:
+      - "8000:8000"
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - prescription-network
+    restart: unless-stopped
+
+  # Streamlit Web 界面
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: prescription-streamlit
+    ports:
+      - "8501:8501"
+    environment:
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_HEADLESS=true
+      - API_BASE_URL=http://api:8000
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - prescription-network
+    restart: unless-stopped
+
+networks:
+  prescription-network:
+    driver: bridge

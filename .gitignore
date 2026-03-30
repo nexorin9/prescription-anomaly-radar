@@ -1,0 +1,40 @@
+# Environment
+.env
+venv/
+.venv/
+node_modules/
+
+# Data and logs
+data/
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and distribution
+dist/
+build/
+target/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+score.json
+*.tmp
+*.temp

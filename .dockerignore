@@ -1,0 +1,81 @@
+# Docker ignore for prescription-anomaly-radar
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Data (keep structure, ignore contents)
+data/*.csv
+data/*.xlsx
+data/*.json
+!data/.gitkeep
+
+# Documentation
+README.md
+README_EN.md
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+.docker/
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# Distribution / build
+dist/
+build/
+*.egg-info/
+*.whl
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Score and metrics
+score.json
+.metrics
+
+# Node (if any)
+node_modules/
+package-lock.json
